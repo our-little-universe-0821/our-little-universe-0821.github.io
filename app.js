@@ -28,7 +28,7 @@ function showPhoto(){
  modal(`<div class="photo">${btn('enlarge',pic(id),'preview','aria-label="放大或缩小照片"')}
  <div class="caption">${caption}</div><div class="row">${cycle?btn('prior','‹','round','aria-label="上一张"'):''}
  <small>${num(ai+1)}　/　${num(album.length)}</small>
- ${cycle?btn('after','›','round','aria-label="下一张"'):''}${btn('close','收好照片','small')}</div></div>`,'gallery'+(zoom?' zoom':''))
+ ${cycle?btn('after','›','round','aria-label="下一张"'):''}${btn('close','收好照片哦','small')}</div></div>`,'gallery'+(zoom?' zoom':''))
 }
 function hot(x,y,act,label,cl='',inner='✦'){
  return btn(act,inner,'hot '+cl,`aria-label="${label}" title="${label}" style="left:${x}%;top:${y}%"`)
@@ -83,7 +83,7 @@ function cover(){
   <circle cx="406" cy="160" r="5"/>
  </g></svg>
  <div class="cities">${cities.map((name,i)=>btn('city:'+i,[leaf,twig,art('fl7')][i]+'<b>'+name+'</b>','city c'+i)).join('')}</div></div>
- <div class="invite"><p>60，我偷偷把我俩的故事<span class="wrap"></span>藏进了六颗星星里。<br>陪我一起把它们点亮好不好？</p>${cta('open','好呀，陪你！')}</div></section>`
+ <div class="invite"><p>60，我把我俩的故事<span class="wrap"></span>藏进了六颗星星里。<br>陪我一起把它们点亮好不好？</p>${cta('open','好呀，陪你！')}</div></section>`
 }
 const historyTrail=[];
 const firstMissing=()=>chapters.findIndex((_,i)=>!memo.lit.includes(i));
@@ -169,24 +169,24 @@ const food='f51 f52 f61 f62 f63 f64 f65 f66 f67 f68 f71 f72 f75';
 const tea='f59 f60 f70 f73 f119 f121';
 const blooms=['f53','f55','f54','f58','f56','f57','f7'];
 const treeXY=[[19.5,22.5],[37.4,16],[69.3,20],[46.6,39],[75.5,43],[52.4,55]];
-const treeNames=['蓝色小树','红球小树','金银大树','蝴蝶结树','暖黄小树','星星树'];
+const treeNames=['蓝色圣诞树','红球圣诞树','BLingBLing圣诞树','蝴蝶结圣诞树','暖黄圣诞树','星星圣诞树'];
 function windowScene(play){
  return scene('window',treeXY.map(([x,y],i)=>play?hot(x,y,'tree:'+i,treeNames[i],(i===2?'big ':'')+((step>0&&i===2||step>=2&&memo.tree===i)?'glow':'')+' tree',''):i!==2&&i!==memo.tree?"":`<i class="glow laststar" style="left:${x}%;top:${y}%"></i>`).join(''),'window')
 }
 function treePage(){
- let copy=['我和朋友就要回国了，你一直陪到最后。朋友恰好走开，我俩在落地窗前，独处了短短十分钟。','那天你一下子就猜中了。我问你怎么知道的，你说，<br><strong>“我就是知道。”</strong>','轮到我了！我记得你好像喜欢那棵蓝色的、简简单单的小树。对不对呀？','那你指给我看看，哪一棵才是你当时选的呀？',memo.tree===0?'嘿嘿，我也记得！一棵闪闪的大树，一棵小小的蓝树。':'原来你喜欢这棵呀。这次换我好好记住啦。','我们还比了比手的大小。明明都离得那么近了，竟然连手都没有碰到。<br>那十分钟真的好短呀。'];
+ let copy=['要回国了，你一直陪到最后。我俩在窗前，看着对面家家户户的圣诞树，独处了短短十分钟。','那天你一下子就猜中了。我问你怎么知道的，你说，<br><strong>“我就是知道。”</strong><br>我超心动的~</br>','轮到我了！我记得你喜欢那棵蓝色的、简简单单的小树。对不对呀？','那你指给我看看，哪一棵才是你当时选的呀？',memo.tree===0?'嘿嘿，我也记得！一棵闪闪的大树，一棵小小的蓝树。':'原来你喜欢这棵呀。这次换我好好记住啦。','我们还比了比手的大小。明明都离得那么近了，竟然连手都没有碰到！<br>那十分钟真的好短呀。'];
  let actions=[btn('hint','给我一点提示','chip')+cta('step:1','揭晓姐姐的那棵'),cta('step:2','换姐姐猜'),cta('yes','对，你还记得')+btn('step:3','其实是另一棵','chip'),btn('step:2','再想想','chip'),cta('step:5','还记得比手吗？'),cta('next','好好说再见')];
  return layout(windowScene(true),['猜猜我选了哪棵树？','就是这棵！','这次我来猜','让我记住你的那棵','两棵树都亮啦','差一点点'][step],copy[step]+(step===0?'<br><em>点一下对面窗户里的圣诞树吧。</em>':''),actions[step],'16F　·　ATLANTA　·　2025.12.14')
 }
 function room(){
  let list=[[85,30,'花花','go:21'],[75,53,'奶茶','photos:'+tea],[86,67,'投喂','photos:'+food],[51,45,'陪伴','photos:h17 h16 f74'],[47,9,'中秋','photos:f50'],[21,56,'闹钟','clock'],[22,73,'耳机','song']];
- return layout(scene('room',list.map(([x,y,t,a])=>hot(x,y,a,t)).join('')),'弟弟的远程饲养计划','你人在亚特兰大，怎么连我明天吃什么都安排好啦。<br>点点桌上的东西，还有窗外那个月亮。',chips([['毕业花束','photos:h14 h15'],['男朋友的证件','photos:f120 f69'],['下一次见面','meet']])+cta('go:21','一起插花'))
+ return layout(scene('room',list.map(([x,y,t,a])=>hot(x,y,a,t)).join('')),'弟弟的远程投喂计划','你人在亚特兰大，怎么连我明天吃什么都安排好啦！<br>点点桌上的东西，还有窗外那个月亮。',chips([['毕业花束','photos:h14 h15'],['男朋友的证件','photos:f120 f69'],['下一次见面','meet']])+cta('go:21','一起插花'))
 }
 function content(){
  switch(p){
  case 1:return cover();
  case 3:return directory();
- case 4:return layout(obj('study','wcf'),['原来你早就认识我啦','五月，你坐在我旁边','然后呢？'][step],['听说三月那场 WCF 电影，有个男生已经注意到我啦。那会儿我连你叫什么都不知道。','高高的，白白的，干干净净的。<br>身上的味道也好好闻诶。','然后我就背着书包走了。<br>哈哈哈哈，谁能想到呀。'][step],cta('wcf',['看看旁边的座位','背上小书包','去打乒乓球'][step]));
+ case 4:return layout(obj('study','wcf'),['原来你很早就知道我啦','五月，你坐在我旁边','然后呢？'][step],['听说三月那场 WCF 电影，有个男生已经注意到我啦，嘿嘿','高高的，白白的，干干净净、清清爽爽的。<br>身上的味道也好好闻诶，像夏天的薄荷味~。','然后我就背着书包一溜烟走了。<br>哈哈哈哈，谁能想到你想认识我呀。'][step],cta('wcf',['看看旁边的座位','背上小书包','去打乒乓球'][step]));
  case 5:return layout(obj('ping','ping','<i id="ball" class="ball"></i>'),step<3?'60，发球啦！':step===3?'你收到一条好友申请':'你们已经是好友啦',step<3?'直到十月，WP约了一场乒乓球，我俩才真正认识。<br>弟弟，陪我打三个回合吧。　'+step+' / 3':step===3?'嗨，方便加个微信嘛？':'哪里知道，刚加上的微信好友，以后连我有没有好好吃饭都要操心。',cta('ping',step<3?'接球':step===3?'通过好友申请':'坐上你的车')+btn('wp','给wp颁个奖','textbtn'));
  case 6:return layout(scene('car',hot(82,64,'seat','副驾驶')+hot(24,33,'driver','弟弟')+hot(50,92,'back','后排')),step?'我有发现哦。':'今天我坐哪儿呀？',step?'你每次都把副驾驶留给我。我只是没说而已，嘿嘿。<br>后来你带我看你的学校，看你平时上学的路。你一点一点变得好具体、好特别。':'点点看，哪儿是你留给我的位置？',step?cta('next','出发，逛逛 ATL'):cta('seat','坐上副驾驶')+btn('back','要不坐后排？','chip'));
  case 7:return layout(obj('map','photos:'+mapIDs,[[31,40],[70,30],[63,64]].map(([x,y],i)=>hot(x,y,['foodticket','photos:a3 a4','tarot'][i],['糖果饭票','王鹏生日','万圣节'][i])).join('')),'每周四，都很期待','周四晚上去 WCF，周末和朋友一起吃饭。能见到你的日子，怎么这么让人期待呀。',chips([['红火烧烤','photos:a1'],['糖果饭票','foodticket'],['第一张合影','photos:a3 a4'],['抽张塔罗牌','tarot'],['弟弟的饺子','photos:a6'],['美式橄榄球','football'],['你最初在美国生活的地方','photos:a8']])+cta('next','去找小松鼠'));
@@ -198,7 +198,7 @@ function content(){
  case 13:return layout(`<button class="world" data-do="sun"><span class="${step?'moon':'sun'}"></span><b>${step?'Atlanta':'Hangzhou'}</b><small>${step?'你下课了，我的一天才刚刚开始。':'我这里天亮了，你那边要睡啦。'}</small></button>`,'你在地球的另一边','普拉提、论文、找工作，我好努力地让自己忙起来。可是和朋友说着说着，还是会突然好想你。<br>后来才知道，你也有好多失眠的晚上。',chips([['交换日夜','sun'],['想你的时候','song']])+cta('next','翻翻日历'));
  case 14:return layout(cal===3?thumb('h2'):obj('plane','month'),months[cal][0]+'的小盼头',months[cal][1],btn('earlier','‹','round','aria-label="上个月"')+`<small>${cal+1} / 9</small>`+cta('month',cal===8?'去杭州':'下个月')+(cal===2?btn('ticket','打开机票','chip'):''),cal===0?'2025　/　12':'2026　/　'+num(cal));
  case 15:return layout(obj('case','unpack',hot(69,30,'unpack','动物园地图')),step?'你真的带回来啦！':'打开你的行李箱',step?'明明只是一张地图，怎么隔了这么久再见到它，会这么开心呀。':'弟弟带了好多好多礼物。藏在里面的，有一件是我去年在 ATL 就预订好的。',cta('unpack',step?'一起逛杭州':'取出那张地图')+btn('photos:h18 h19','还有好多礼物','chip'));
- case 16:return layout(scene('lake',hot(70,60,'rain','雨伞')+hot(50,67,'photos:'+hz,'明信片')),'八月的杭州','还记得吗？那天下着雨，良渚竟然关门了！<br>不过这么一想，刚好可以和你一起在雨里散步啦。',chips([['三人重聚','photos:h3 h4'],['密室逃脱','escape'],['打开雨伞','rain'],['灵隐寺和浙大','wish'],['冰棍碰杯','ice'],['翻明信片','photos:'+hz]])+cta('next','再看一场电影'));
+ case 16:return layout(scene('lake',hot(70,60,'rain','雨伞')+hot(50,67,'photos:'+hz,'明信片')),'八月的杭州','还记得吗？那天下着雨，良渚竟然关门了！<br>不过这么一想，刚好可以和你一起在雨里散步啦。',chips([['三人重聚','photos:h3 h4'],['密室逃脱','escape'],['打开雨伞','rain'],['灵隐寺和浙大','wish'],['冰棍碰杯','ice']])+cta('next','再看一场电影'));
  case 17:return layout(step===2?thumb('h11','h10 h11 h12'):obj('popcorn','cinema'),['电影票谁请呀？','爆米花你请！','八月十六日'][step],['还记得你在杭州定下的传统嘛？','“我俩的传统，以后电影票你请，爆米花我请。”<br>看到瓦力和伊娃牵手，我其实好想牵你的手。但是我太胆小啦。','你又要走了。和王鹏复盘了一遍这几天，发现我还是好喜欢你。朋友们都鼓励我勇敢一次。'][step],step===0?cta('cinema','电影票我请')+btn('wrong','全都你请','chip'):step===1?chips([['翻开票根','photos:h8 h9'],['散场后的麦旋风','photos:h10']])+cta('cinema','送你离开'):cta('next','找你玩个游戏'));
  case 18:return dicePage();
  case 19:return `<section class="promise">${tag(dates[p])}<h2>${step?'你好呀，我的男朋友。':'“你愿意试一下吗？”'}</h2><p>${step?'嘿嘿，终于可以光明正大地喜欢你啦！':'“我一直在等这个机会，谢谢你给我。”'}</p><div class="twostars ${step?'touch':''}"><i>✦</i><i>✦</i></div>${step?cta('next','和你在一起的日子'):cta('step:1','愿意')}</section>`;
