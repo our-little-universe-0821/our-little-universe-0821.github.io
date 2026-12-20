@@ -1,0 +1,20 @@
+/* 在 index.html 的 style.css 之后引入。字体文件和本样式表放在一起。 */
+@font-face {
+  font-family: "Universe WenKai";
+  src: url("./LXGWWenKai-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 正文、相册、小游戏对话、目录小字和提示。保留原有字号、行距、标题和操作按钮。 */
+#stage p,
+#stage .chat,
+#stage .chapter small,
+#stage .world small,
+#overlay p,
+#overlay .caption,
+#toast {
+  font-family: "Universe WenKai", "Kaiti SC", "KaiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+}
