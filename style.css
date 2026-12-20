@@ -318,3 +318,13 @@ p{font-size:clamp(18px,min(1.58vw,3.3cqh),23px);line-height:1.87;letter-spacing:
 .bouquet .stem:nth-child(8){z-index:2}
 .bouquet .stem:nth-child(8) img{mask-image:linear-gradient(black 82%,transparent)}
 @media(max-width:960px) and (orientation:portrait){.invite p{font-size:min(5.15vw,3.05cqh,23px)}}
+
+/* 情书字体 */
+#stage .letter p,
+#stage .letter .tag {
+    font-family: "Universe WenKai", "霞鹜文楷", "KaiTi", serif;
+    font-weight: 400;
+}
+textarea {
+    font-family: "Universe WenKai", "霞鹜文楷", "KaiTi", serif;
+}
