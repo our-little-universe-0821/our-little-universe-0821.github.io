@@ -189,7 +189,25 @@ function content(){
  case 4:return layout(obj('study','wcf'),['原来你很早就知道我啦','五月，你坐在我旁边','然后呢？'][step],['听说三月那场 WCF 电影，有个男生已经注意到我啦，嘿嘿','高高的，白白的，干干净净、清清爽爽的。<br>身上的味道也好好闻诶，像夏天的薄荷味~。','然后我就背着书包一溜烟走了。<br>哈哈哈哈，谁能想到你想认识我呀。'][step],cta('wcf',['看看旁边的座位','背上小书包','去打乒乓球'][step]));
  case 5:return layout(obj('ping','ping','<i id="ball" class="ball"></i>'),step<3?'60，发球啦！':step===3?'你收到一条好友申请':'你们已经是好友啦',step<3?'直到十月，WP约了一场乒乓球，我俩才真正认识。<br>弟弟，陪我打三个回合吧。　'+step+' / 3':step===3?'嗨，方便加个微信嘛？':'哪里知道，刚加上的微信好友，以后连我有没有好好吃饭都要操心。',cta('ping',step<3?'接球':step===3?'通过好友申请':'坐上你的车')+btn('wp','给wp颁个奖','textbtn'));
  case 6:return layout(scene('car',hot(82,64,'seat','副驾驶')+hot(24,33,'driver','弟弟')+hot(50,92,'back','后排')),step?'我有发现哦。':'今天我坐哪儿呀？',step?'你每次都把副驾驶留给我。我只是没说而已，嘿嘿。<br>后来你带我看你的学校，看你平时上学的路。你一点一点变得好具体、好特别。':'点点看，哪儿是你留给我的位置？',step?cta('next','出发，逛逛 ATL'):cta('seat','坐上副驾驶')+btn('back','要不坐后排？','chip'));
- case 7:return layout(obj('map','photos:'+mapIDs,[[31,40],[70,30],[63,64]].map(([x,y],i)=>hot(x,y,['foodticket','photos:a3 a4','tarot'][i],['糖果饭票','王鹏生日','万圣节'][i])).join('')),'每周四，都很期待','周四晚上去 WCF，周末和朋友一起吃饭。能见到你的日子，怎么这么让人期待呀。',chips([['红火烧烤','photos:a1'],['糖果饭票','foodticket'],['第一张合影','photos:a3 a4'],['抽张塔罗牌','tarot'],['弟弟的饺子','photos:a6'],['美式橄榄球','football'],['你最初在美国生活的地方','photos:a8']])+cta('next','去找小松鼠'));
+ case 7:return layout(obj('map','photos:'+mapIDs,[
+  [31,40],
+  [63,64],
+  [24,77],
+  [49,22]
+].map(([x,y],i)=>hot(x,y,
+  [
+    'photos:a27',
+    'photos:a28',
+    'photos:a29',
+    'photos:a30'
+  ][i],
+  [
+    'Duluth',
+    'Chick-fil-A',
+    'GT',
+    'Avalon'
+  ][i]
+)).join('')),'每周四，都很期待','周四晚上去 WCF，周末和朋友一起吃饭。能见到你的日子，怎么这么让人期待呀。',chips([['红火烧烤','photos:a1'],['糖果饭票','foodticket'],['第一张合影','photos:a3 a4'],['抽张塔罗牌','tarot'],['弟弟的饺子','photos:a6'],['美式橄榄球','football'],['你最初在美国生活的地方','photos:a8']])+cta('next','去找小松鼠'));
  case 8:return layout(scene('plaza',[[16,64],[49,81],[89,87]].map(([x,y],i)=>hot(x,y,'squirrel:'+i,'小松鼠 '+(i+1),'squirrel'+(memo.found.includes(i)?' found':''),memo.found.includes(i)?'✓':squirrels)).join('')),memo.found.length===3?'都找到啦！':'找找三只小松鼠','感恩节，你带我在商圈找松鼠。我们还坐在草坪的椅子上，看了好久好久的圣诞树。<br>点点小松鼠，看看我那天拍了什么。　'+memo.found.length+' / 3',chips([['看大树','photos:a9'],['猜我在拍谁','secret'],[memo.found.length===3?'再找一次':'一点提示','find']])+cta('next','一起去看电影'));
  case 9:return layout(obj('machine','spin'),step?'嘿嘿，都是你帮我抽的！':'我俩的第一场电影','一起看的《疯狂动物城 2》。<br>还记得那天抽到的钥匙扣嘛？再帮我转一次吧。',(step?cta('next','收好钥匙扣')+btn('spin','再转一次','chip'):cta('spin','转动扭蛋机'))+chips([['散场自拍','photos:a13'],['黑五和 Helen','helen']]));
  case 10:return layout(obj('gift','gift'),['一盒巧克力，一个钱包','第三天，我把它们还给你了','第一次','第二次','我又问了一次','喜欢你。','我也有点喜欢你。'][step],['收到礼物的时候，我真的好开心。可是后来越想越难过。','我以为你是在跟我告别，以后再也不见了。我怕回国后每次看见它们，都会想起你。','“你对我什么感觉？”','“你对我什么感觉？”','“你对我什么感觉？”','听到你的回答，我还忍不住问，<br>“你难道不问问我是什么感觉嘛？”','其实哪止一点点呀。只是那时候觉得，现实里的好多事都不允许我们在一起。'][step],cta('gift',['三天后','问你一件事','再问一次','最后一次','听你的回答','我的回答','去好好告别'][step]));
